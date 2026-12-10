@@ -9,6 +9,7 @@ import fr.stylobow.iyc.client.audio.RadioManager;
 import fr.stylobow.iyc.client.config.IYCConfig;
 import fr.stylobow.iyc.client.event.IronLadderHandler;
 import fr.stylobow.iyc.client.renderer.IronChestRenderer;
+import fr.stylobow.iyc.component.ModDataComponents;
 import fr.stylobow.iyc.config.ModConfigs;
 import fr.stylobow.iyc.item.ModArmorMaterials;
 import fr.stylobow.iyc.item.ModCreativeModeTabs;
@@ -63,6 +64,7 @@ public class ImagineYourCraft {
 
         ModCreativeModeTabs.register(modEventBus);
 
+        ModDataComponents.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModSounds.register(modEventBus);
