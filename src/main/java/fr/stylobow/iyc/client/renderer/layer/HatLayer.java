@@ -41,7 +41,7 @@ public class HatLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abst
 
         poseStack.translate(0.0f, -1.99f, 0.0f);
 
-        VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutoutNoCull(customHat));
+        VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(customHat));
         this.hatModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
 
         poseStack.popPose();
