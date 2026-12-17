@@ -1,5 +1,7 @@
 package fr.stylobow.iyc.client;
 
+import fr.stylobow.iyc.client.audio.PluginMusicManager;
+import fr.stylobow.iyc.overlay.PluginHudOverlay;
 import fr.stylobow.iyc.screen.CustomScreen;
 import fr.stylobow.iyc.client.gui.MusicScreen;
 import net.minecraft.client.Minecraft;
@@ -11,10 +13,19 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 @EventBusSubscriber(modid = "iyc", value = Dist.CLIENT)
 public class ClientEvents {
+
+    @SubscribeEvent
+    public static void onPlayerLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        if (event.getPlayer() != null) {
+            PluginMusicManager.stop();
+            PluginHudOverlay.hide();
+        }
+    }
 
     @SubscribeEvent
     public static void onScreenInit(ScreenEvent.Init.Post event) {

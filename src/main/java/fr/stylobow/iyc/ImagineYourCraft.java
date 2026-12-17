@@ -16,6 +16,8 @@ import fr.stylobow.iyc.item.ModCreativeModeTabs;
 import fr.stylobow.iyc.item.ModItems;
 import fr.stylobow.iyc.loot.ModLootModifiers;
 import fr.stylobow.iyc.recipe.ModRecipes;
+import fr.stylobow.iyc.network.PluginHudPayload;
+import fr.stylobow.iyc.network.PluginMusicPayload;
 import fr.stylobow.iyc.network.SkinSyncPayload;
 import fr.stylobow.iyc.network.SyncTardisStatusPacket;
 import fr.stylobow.iyc.network.ToggleTardisPacket;
@@ -379,6 +381,18 @@ public class ImagineYourCraft {
                 SyncTardisStatusPacket.TYPE,
                 SyncTardisStatusPacket.STREAM_CODEC,
                 SyncTardisStatusPacket::handle
+        );
+
+        registrar.playToClient(
+                PluginMusicPayload.TYPE,
+                PluginMusicPayload.STREAM_CODEC,
+                PluginMusicPayload::handle
+        );
+
+        registrar.playToClient(
+                PluginHudPayload.TYPE,
+                PluginHudPayload.STREAM_CODEC,
+                PluginHudPayload::handle
         );
     }
 }

@@ -9,6 +9,7 @@ import fr.stylobow.iyc.entity.BoltEntity;
 import fr.stylobow.iyc.item.ModItems;
 import fr.stylobow.iyc.item.custom.TournevisItem;
 import fr.stylobow.iyc.overlay.KeystrokesOverlay;
+import fr.stylobow.iyc.overlay.PluginHudOverlay;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
@@ -37,6 +38,10 @@ public class ModClientEvents {
         event.registerAboveAll(
                 ResourceLocation.fromNamespaceAndPath("iyc", "keystrokes"),
                 new KeystrokesOverlay()
+        );
+        event.registerAboveAll(
+                ResourceLocation.fromNamespaceAndPath("iyc", "plugin_hud"),
+                new PluginHudOverlay()
         );
     }
 
